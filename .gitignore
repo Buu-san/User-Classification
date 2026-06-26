@@ -58,6 +58,8 @@ data/output/
 data/jobs/
 data/outputs/
 data/pdfs/
+debug/
+debug_pages/
 
 # Nếu muốn giữ folder
 !data/input/.gitkeep
