@@ -1,0 +1,106 @@
+# GitLab CI — pattern giống cip/next/processor-v2
+# Fork repo → đổi CI_PROJECT_NAME + copy block deploy nếu team dùng Helm như processor-v2
+
+default:
+  image: docker:24
+  services:
+    - docker:24-dind
+
+stages:
+  - test
+  - push
+  - deploy
+
+variables:
+  # Đổi tên khi tạo service thật (vd: processor-invoice)
+  CI_PROJECT_NAME: processor-template
+  PYTHON_VERSION: "3.11"
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  CONTAINER_IMAGE: $CI_REGISTRY_IMAGE/$CI_PROJECT_NAME:$CI_COMMIT_SHORT_SHA-$CI_COMMIT_REF_NAME
+  CONTAINER_CACHE_IMAGE: $CI_REGISTRY_IMAGE/$CI_PROJECT_NAME:cache-$CI_COMMIT_REF_NAME
+  GIT_DEPTH: "0"
+  DOCKER_HOST: tcp://docker:2376
+  DOCKER_TLS_CERTDIR: "/certs"
+  DOCKER_DRIVER: overlay2
+
+cache:
+  key: "${CI_COMMIT_REF_SLUG}-pip"
+  paths:
+    - .cache/pip
+
+# ── Test (mọi branch, MR) ────────────────────────────────────────────────────
+test:
+  stage: test
+  image: python:${PYTHON_VERSION}-slim-bookworm
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH
+  script:
+    - pip install --upgrade pip
+    - pip install -e ".[dev]"
+    - pytest -q
+
+# ── Build & push image (dùng Dockerfile có sẵn) ─────────────────────────────
+.build-template: &build-template
+  stage: push
+  before_script:
+    - echo -n $CI_JOB_TOKEN | docker login -u gitlab-ci-token --password-stdin $CI_REGISTRY
+    - docker version
+  script:
+    - echo "Building ${CONTAINER_IMAGE}"
+    - docker context create ci-builder || true
+    - docker buildx create ci-builder --driver docker-container --use || docker buildx use ci-builder
+    - >
+      docker buildx build
+      --push
+      --cache-to type=registry,ref=$CONTAINER_CACHE_IMAGE,mode=max
+      --cache-from type=registry,ref=$CONTAINER_CACHE_IMAGE
+      --build-arg PYTHON_VERSION=$PYTHON_VERSION
+      --build-arg GIT_COMMIT=$CI_COMMIT_SHORT_SHA
+      --build-arg VERSION=$CI_COMMIT_REF_NAME
+      -t $CONTAINER_IMAGE
+      -f Dockerfile
+      .
+
+build-dev:
+  <<: *build-template
+  rules:
+    - if: $CI_COMMIT_BRANCH == "develop"
+
+build-main:
+  <<: *build-template
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+
+# ── Deploy (bật khi đã có Helm values — copy từ processor-v2) ───────────────
+# Set CI/CD variables trong GitLab:
+#   HELM_REPO_URL, GIT_DEPLOY_TOKEN (masked), VALUES_DIR, PREFIX_VALUES_FILE
+#
+# .deploy-template: &deploy-template
+#   stage: deploy
+#   image: alpine:3.20
+#   before_script:
+#     - apk add --no-cache git curl
+#     - curl -L https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -o /usr/bin/yq
+#     - chmod +x /usr/bin/yq
+#     - git config --global user.email "ci@example.com"
+#     - git config --global user.name "GitLab CI"
+#   script:
+#     - git clone https://oauth2:${GIT_DEPLOY_TOKEN}@${HELM_REPO_URL}
+#     - cd ${VALUES_DIR}
+#     - yq e -i ".image.tag = \"${TAG}\"" "${PREFIX_VALUES_FILE}${CI_PROJECT_NAME}-values.yaml"
+#     - git add .
+#     - git commit -m "deploy ${CI_PROJECT_NAME} tag ${TAG}"
+#     - git push
+#
+# deploy-dev:
+#   <<: *deploy-template
+#   variables:
+#     TAG: $CI_COMMIT_SHORT_SHA-$CI_COMMIT_REF_NAME
+#     DEPLOY_ENV: develop
+#     PREFIX_VALUES_FILE: "next-"
+#     VALUES_DIR: "aip-apps/next-helm-values"
+#   rules:
+#     - if: $CI_COMMIT_BRANCH == "develop"
+#   needs:
+#     - job: build-dev

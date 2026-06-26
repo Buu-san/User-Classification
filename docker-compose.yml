@@ -1,0 +1,11 @@
+# Chạy local — DevOps team tự lo deploy production
+
+services:
+  processor-template:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATA_PATH: /data
+    volumes:
+      - ./data:/data
