@@ -135,17 +135,40 @@ OCR_DPI = 300  # độ phân giải render trang PDF thành ảnh trước khi O
 OCR_LANG = "vie"  # gói ngôn ngữ tesseract cho tiếng Việt (cần: apt install tesseract-ocr-vie)
 
 
-def _ocr_page_to_text(page: "fitz.Page") -> str:
-    """Render 1 trang PDF thành ảnh độ phân giải cao, rồi OCR bằng tesseract
-    (gói ngôn ngữ 'vie'). Dùng để lấy text ĐÚNG khi PDF có lỗi ToUnicode CMap
-    (font bị lỗi mapping glyph -> Unicode, khiến extract text trực tiếp ra
-    ký tự sai/mojibake, dù bản thân trang PDF hiển thị đúng khi render).
-    """
-    mat = fitz.Matrix(OCR_DPI / 72, OCR_DPI / 72)
-    pix = page.get_pixmap(matrix=mat)
-    img = Image.open(io.BytesIO(pix.tobytes("png")))
-    return pytesseract.image_to_string(img, lang=OCR_LANG)
+# def _ocr_page_to_text(page: "fitz.Page") -> str:
+#     """Render 1 trang PDF thành ảnh độ phân giải cao, rồi OCR bằng tesseract
+#     (gói ngôn ngữ 'vie'). Dùng để lấy text ĐÚNG khi PDF có lỗi ToUnicode CMap
+#     (font bị lỗi mapping glyph -> Unicode, khiến extract text trực tiếp ra
+#     ký tự sai/mojibake, dù bản thân trang PDF hiển thị đúng khi render).
+#     """
+#     mat = fitz.Matrix(OCR_DPI / 72, OCR_DPI / 72)
+#     pix = page.get_pixmap(matrix=mat)
+#     img = Image.open(io.BytesIO(pix.tobytes("png")))
+#     return pytesseract.image_to_string(img, lang=OCR_LANG)
 
+def _ocr_page_to_text(page):
+    mat = fitz.Matrix(OCR_DPI / 72, OCR_DPI / 72)
+
+    pix = page.get_pixmap(matrix=mat)
+
+    img = Image.open(io.BytesIO(pix.tobytes("png")))
+
+    # DEBUG
+    Path("debug_pages").mkdir(exist_ok=True)
+    img.save(f"debug_pages/page_{page.number+1}.png")
+
+    text = pytesseract.image_to_string(
+        img,
+        lang="vie",
+        config="--oem 3 --psm 6"
+    )
+    # print(repr(text[:50]))
+    # print("=" * 80)
+    # print("PAGE", page.number + 1)
+    # print(repr(text[:120]))
+    # print("=" * 80)
+
+    return text
 
 def _extract_text_from_pdf(file_path: Path) -> str:
     if file_path.suffix.lower() == ".csv":

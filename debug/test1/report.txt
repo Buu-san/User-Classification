@@ -1,0 +1,7 @@
+Raw length: 2023
+Clean length: 2022
+Items: 3
+
+Item 1: 243 chars
+Item 2: 485 chars
+Item 3: 1227 chars

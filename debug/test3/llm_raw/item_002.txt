@@ -1,0 +1,15 @@
+{
+    "person_name":"Lê Chí Thành",
+    "detected_date":"",
+    "statement_time":"",
+    "statement":"Bài viết phê phán hành động tịch thu rau củ của người bán nhỏ lẻ, cho rằng đây không phải là "chăm lo cho dân" mà là sự tàn nhẫn và lãng phí, đồng thời đề xuất chính quyền nên tạo điều kiện cho tiểu thương tồn tại.",
+    "topic":"Xã hội",
+    "main_topic":"Chăm lo cho dân",
+    "activity_frequency":"Thường xuyên",
+    "risk_level":"Cao",
+    "trend":"Giảm",
+    "related_objects":"Lực lượng chức năng, người bán rau củ, chính quyền",
+    "relation_description":"Lực lượng chức năng thường xuyên tịch thu rau củ của người bán nhỏ lẻ, người bán rau củ bị đối xử như tội phạm, chính quyền không tạo điều kiện cho tiểu thương tồn tại.",
+    "assessment":"Bài viết chỉ ra sự mâu thuẫn giữa lời nói và hành động của chính quyền trong việc chăm lo cho người dân, đánh giá hành động tịch thu là không phù hợp.",
+    "recommendation":"Chính quyền nên tạo điều kiện cho tiểu thương tồn tại và phát triển, giúp họ có thu nhập ổn định để đóng góp vào nền kinh tế."
+}

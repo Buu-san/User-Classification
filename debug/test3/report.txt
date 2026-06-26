@@ -1,0 +1,8 @@
+Raw length: 10138
+Clean length: 10137
+Items: 4
+
+Item 1: 3289 chars
+Item 2: 3185 chars
+Item 3: 2912 chars
+Item 4: 597 chars

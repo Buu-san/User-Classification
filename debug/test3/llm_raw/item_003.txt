@@ -1,0 +1,15 @@
+{
+    "person_name":"Lê Chí Thành",
+    "detected_date":"",
+    "statement_time":"",
+    "statement":"Bài viết phê phán việc tôn thờ lãnh tụ và nhấn mạnh trách nhiệm của lãnh đạo đối với nhân dân, đồng thời so sánh với thực trạng bất công và sự lạm quyền trong xã hội.",
+    "topic":"Xã hội",
+    "main_topic":"Phê phán sự lạm quyền và đòi hỏi công bằng",
+    "activity_frequency":"",
+    "risk_level":"Trung bình",
+    "trend":"Giảm",
+    "related_objects":"",
+    "relation_description":"",
+    "assessment":"Bài viết có tính chất phê phán xã hội và kêu gọi cải cách, có thể gây ra sự bất ổn nhẹ trong dư luận.",
+    "recommendation":"Cần tiếp tục theo dõi tình hình xã hội và phản ứng của công chúng."
+}

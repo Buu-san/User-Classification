@@ -1,0 +1,15 @@
+{
+    "person_name":"",
+    "detected_date":"",
+    "statement_time":"",
+    "statement":"Bài viết phân tích các hành vi đàn áp người tố cáo tham nhũng và xâm phạm quyền công dân, đồng thời chỉ ra rằng việc vu khống và bôi nhọ người tố cáo có thể vi phạm Bộ luật Hình sự, trong khi việc lạm dụng Điều 331 BLHS là trái với Hiến pháp và quyền con người.",
+    "topic":"Chính trị",
+    "main_topic":"",
+    "activity_frequency":"",
+    "risk_level":"Cao",
+    "trend":"Giảm",
+    "related_objects":"",
+    "relation_description":"",
+    "assessment":"Bài viết chỉ ra các vi phạm pháp luật và quyền con người, đồng thời nhấn mạnh vấn đề pháp lý cần được cải thiện.",
+    "recommendation":"Cần tăng cường bảo vệ quyền tố cáo và tự do ngôn luận của công dân, đồng thời cải thiện việc áp dụng pháp luật."
+}

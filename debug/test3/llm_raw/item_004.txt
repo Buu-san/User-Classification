@@ -1,0 +1,15 @@
+{
+    "person_name":"",
+    "detected_date":"",
+    "statement_time":"",
+    "statement":"Bài viết chỉ ra rằng quyền công dân bị đặt thấp hơn quyền lực của Đảng khi người dân bị bức hại trong khi kẻ gây ra nỗi đau vẫn không bị xử lý.",
+    "topic":"Chính trị",
+    "main_topic":"",
+    "activity_frequency":"",
+    "risk_level":"Trung bình",
+    "trend":"",
+    "related_objects":"",
+    "relation_description":"",
+    "assessment":"",
+    "recommendation":""
+}
